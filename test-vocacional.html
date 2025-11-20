@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocacional - Guía Universitaria</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="main-header"></header>
+
+    <main>
+        <section id="test-vocacional" class="test-container">
+            <style>
+                /* Estilos específicos para el test vocacional */
+                #test-vocacional {
+                    padding: 40px 20px;
+                    text-align: center;
+                    max-width: 800px;
+                    margin: 40px auto;
+                    background-color: var(--color-superficie);
+                    border-radius: 12px;
+                    box-shadow: var(--sombra-suave);
+                    transition: all 0.3s ease-in-out;
+                }
+
+                #test-vocacional h2 {
+                    font-size: 2.2rem;
+                    margin-bottom: 20px;
+                    color: var(--color-primario);
+                }
+
+                #test-vocacional p {
+                    margin-bottom: 30px;
+                    color: var(--color-secundario);
+                }
+
+                #test-vocacional #progress-bar-container {
+                    width: 100%;
+                    background-color: var(--color-borde);
+                    border-radius: 10px;
+                    height: 15px;
+                    margin-bottom: 30px;
+                    overflow: hidden;
+                }
+
+                #test-vocacional #progress-bar-fill {
+                    height: 100%;
+                    width: 0%;
+                    background-color: var(--color-acento);
+                    border-radius: 10px;
+                    transition: width 0.4s ease-in-out;
+                }
+
+                #test-vocacional #question-card {
+                    background-color: var(--color-fondo-gradiente);
+                    padding: 30px;
+                    border-radius: 10px;
+                    margin-bottom: 30px;
+                    text-align: left;
+                    min-height: 250px; /* Para evitar saltos de contenido */
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    opacity: 0; /* Inicialmente oculto para fade-in */
+                    transform: translateY(20px); /* Ligeramente desplazado para fade-in */
+                    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+                }
+
+                #test-vocacional #question-card.show {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                #test-vocacional #question-text {
+                    font-size: 1.5rem;
+                    color: var(--color-primario);
+                    margin-bottom: 25px;
+                    font-weight: 600;
+                }
+
+                #test-vocacional .options-container label {
+                    display: block;
+                    background-color: var(--color-superficie);
+                    padding: 15px 20px;
+                    margin-bottom: 10px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background-color 0.2s ease, border-color 0.2s ease;
+                    border: 1px solid var(--color-borde);
+                    color: var(--color-secundario);
+                    font-size: 1.1rem;
+                }
+
+                #test-vocacional .options-container label:hover {
+                    background-color: #2a2a2a;
+                    border-color: var(--color-acento);
+                    color: var(--color-primario);
+                }
+
+                #test-vocacional .options-container input[type="radio"] {
+                    display: none; /* Ocultar el radio button nativo */
+                }
+
+                #test-vocacional .options-container input[type="radio"]:checked + label {
+                    background-color: var(--color-acento);
+                    border-color: var(--color-acento);
+                    color: var(--color-primario);
+                    font-weight: 500;
+                }
+
+                #test-vocacional .navigation-buttons {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 20px;
+                }
+
+                #test-vocacional .navigation-buttons button {
+                    flex: 1;
+                    margin: 0 10px;
+                    padding: 12px 25px;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease, opacity 0.3s ease;
+                }
+
+                #test-vocacional #prev-btn {
+                    background-color: #444;
+                    color: var(--color-primario);
+                    border: none;
+                }
+
+                #test-vocacional #prev-btn:hover:not(:disabled) {
+                    background-color: #555;
+                }
+
+                #test-vocacional #next-btn {
+                    background: linear-gradient(45deg, var(--color-acento), #0056b3);
+                    color: var(--color-primario);
+                    border: none;
+                }
+
+                #test-vocacional #next-btn:hover:not(:disabled) {
+                    opacity: 0.9;
+                }
+
+                #test-vocacional .navigation-buttons button:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
+
+                #test-vocacional #result-card {
+                    background-color: var(--color-fondo-gradiente);
+                    padding: 40px;
+                    border-radius: 12px;
+                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+                    text-align: center;
+                    opacity: 0;
+                    transform: translateY(20px);
+                    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+                }
+
+                #test-vocacional #result-card.show {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                #test-vocacional #result-card h3 {
+                    font-size: 2rem;
+                    color: var(--color-acento);
+                    margin-bottom: 15px;
+                }
+
+                #test-vocacional #result-card p {
+                    font-size: 1.1rem;
+                    color: var(--color-secundario);
+                    margin-bottom: 10px;
+                }
+
+                #test-vocacional #result-card strong {
+                    color: var(--color-primario);
+                }
+
+                #test-vocacional #result-card .button {
+                    margin-top: 30px;
+                    padding: 15px 30px;
+                    font-size: 1.1rem;
+                }
+
+                #test-vocacional .test-disclaimer {
+                    font-size: 0.9rem;
+                    font-style: italic;
+                    color: var(--color-secundario);
+                    background-color: rgba(255, 255, 255, 0.05);
+                    padding: 10px;
+                    border-radius: 6px;
+                    margin-bottom: 30px;
+                }
+            </style>
+            
+            <div id="test-start-screen">
+                <h2>Test Vocacional Universitario</h2>
+                <p>Responde estas preguntas para descubrir cuál de las 5 áreas universitarias encaja mejor con tu perfil.</p>
+                <p class="test-disclaimer"><strong>Importante:</strong> Este test es una guía rápida para explorar tus intereses. Para una orientación vocacional completa, te recomendamos consultar con un profesional.</p>
+                <button id="start-quiz-btn" class="button" style="margin-top: 20px;">Comenzar Test</button>
+            </div>
+
+            <div id="test-main-content" style="display: none;">
+                <div id="progress-bar-container">
+                    <div id="progress-bar-fill"></div>
+                </div>
+    
+                <div id="question-card">
+                    <p id="question-text"></p>
+                    <div class="options-container" id="options-container">
+                        <!-- Opciones se cargarán aquí -->
+                    </div>
+                </div>
+    
+                <div class="navigation-buttons">
+                    <button id="prev-btn" disabled>Anterior</button>
+                    <button id="next-btn" disabled>Siguiente</button>
+                </div>
+            </div>
+            
+            <div id="result-card" style="display: none;">
+                <h3>Tu área vocacional dominante es: <span id="result-title"></span></h3>
+                <p><span id="result-description"></span></p>
+                <p class="test-disclaimer" style="margin-top: 20px;">Recuerda que este es solo un punto de partida. Un orientador vocacional puede ofrecerte una guía más profunda y personalizada.</p>
+                <p><strong>Carreras sugeridas:</strong> <span id="result-careers"></span></p>
+                <a href="universidades.html" class="button">Ver universidades relacionadas</a>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const questions = [
+                        {
+                            question: "¿Qué actividad te resulta más interesante?",
+                            options: [
+                                { text: "a) Entender cómo piensan las personas.", area: "sociales" },
+                                { text: "b) Crear soluciones con tecnología.", area: "tecnologia" },
+                                { text: "c) Cuidar la salud y bienestar de otros.", area: "salud" },
+                                { text: "d) Expresarte de forma visual o artística.", area: "arte" },
+                                { text: "e) Organizar y dirigir proyectos o empresas.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué materia escolar disfrutás más?",
+                            options: [
+                                { text: "a) Historia o Lengua.", area: "sociales" },
+                                { text: "b) Matemática o Física.", area: "tecnologia" },
+                                { text: "c) Biología.", area: "salud" },
+                                { text: "d) Plástica o Música.", area: "arte" },
+                                { text: "e) Economía o Contabilidad.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué tipo de problema te gusta resolver?",
+                            options: [
+                                { text: "a) Conflictos entre personas o sociales.", area: "sociales" },
+                                { text: "b) Problemas técnicos o lógicos.", area: "tecnologia" },
+                                { text: "c) Casos de salud o bienestar físico.", area: "salud" },
+                                { text: "d) Problemas creativos o estéticos.", area: "arte" },
+                                { text: "e) Situaciones financieras o de gestión.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué valorás más en un trabajo?",
+                            options: [
+                                { text: "a) Ayudar y comunicarme con otros.", area: "sociales" },
+                                { text: "b) Innovar y mejorar procesos.", area: "tecnologia" },
+                                { text: "c) Servir y cuidar a las personas.", area: "salud" },
+                                { text: "d) Crear y expresar ideas.", area: "arte" },
+                                { text: "e) Liderar y tomar decisiones.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Cómo te describen tus amigos?",
+                            options: [
+                                { text: "a) Empático y buen oyente.", area: "sociales" },
+                                { text: "b) Analítico y lógico.", area: "tecnologia" },
+                                { text: "c) Solidario y protector.", area: "salud" },
+                                { text: "d) Creativo y original.", area: "arte" },
+                                { text: "e) Ambicioso y estratégico.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Dónde te imaginás trabajando?",
+                            options: [
+                                { text: "a) En una ONG o en educación.", area: "sociales" },
+                                { text: "b) En una empresa tecnológica o laboratorio.", area: "tecnologia" },
+                                { text: "c) En un hospital o consultorio.", area: "salud" },
+                                { text: "d) En un estudio de diseño o arte.", area: "arte" },
+                                { text: "e) En una oficina o emprendimiento.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué tipo de lectura preferís?",
+                            options: [
+                                { text: "a) Ensayos o libros de psicología.", area: "sociales" },
+                                { text: "b) Ciencia y tecnología.", area: "tecnologia" },
+                                { text: "c) Medicina o anatomía.", area: "salud" },
+                                { text: "d) Arte, moda o diseño.", area: "arte" },
+                                { text: "e) Economía o negocios.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "Si participás en un grupo de trabajo, ¿qué rol asumís?",
+                            options: [
+                                { text: "a) Mediador, me gusta que todos se entiendan.", area: "sociales" },
+                                { text: "b) El que busca la mejor solución técnica.", area: "tecnologia" },
+                                { text: "c) El que cuida el bienestar del grupo.", area: "salud" },
+                                { text: "d) El que da ideas nuevas y diferentes.", area: "arte" },
+                                { text: "e) El que organiza y reparte tareas.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué te motiva más?",
+                            options: [
+                                { text: "a) Entender el comportamiento humano.", area: "sociales" },
+                                { text: "b) Construir o inventar algo nuevo.", area: "tecnologia" },
+                                { text: "c) Ayudar a mejorar la vida de otros.", area: "salud" },
+                                { text: "d) Expresarme creativamente.", area: "arte" },
+                                { text: "e) Generar resultados y éxito.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué lugar te atrae más?",
+                            options: [
+                                { text: "a) Un colegio o una fundación.", area: "sociales" },
+                                { text: "b) Un laboratorio o una empresa de software.", area: "tecnologia" },
+                                { text: "c) Un hospital o centro de salud.", area: "salud" },
+                                { text: "d) Un estudio de arte o agencia de publicidad.", area: "arte" },
+                                { text: "e) Una empresa o banco.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué preferís en un desafío?",
+                            options: [
+                                { text: "a) Escuchar distintas opiniones.", area: "sociales" },
+                                { text: "b) Resolverlo con lógica y herramientas.", area: "tecnologia" },
+                                { text: "c) Ayudar a otros a superarlo.", area: "salud" },
+                                { text: "d) Buscar una idea diferente.", area: "arte" },
+                                { text: "e) Analizar costos y beneficios.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Cuál de estas películas te gusta más?",
+                            options: [
+                                { text: "a) En busca de la felicidad", area: "sociales" },
+                                { text: "b) Misión imposible", area: "tecnologia" },
+                                { text: "c) Patch Adams", area: "salud" },
+                                { text: "d) El gran showman", area: "arte" },
+                                { text: "e) El lobo de Wall Street", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué tipo de actividades disfrutas más?",
+                            options: [
+                                { text: "a) Conversar o debatir ideas.", area: "sociales" },
+                                { text: "b) Armar cosas, programar o reparar.", area: "tecnologia" },
+                                { text: "c) Cuidar personas o animales.", area: "salud" },
+                                { text: "d) Dibujar, diseñar o tocar música.", area: "arte" },
+                                { text: "e) Planificar eventos o administrar recursos.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "Si tenés que preparar un proyecto, ¿qué parte preferís?",
+                            options: [
+                                { text: "a) La investigación.", area: "sociales" },
+                                { text: "b) El desarrollo técnico.", area: "tecnologia" },
+                                { text: "c) La aplicación práctica.", area: "salud" },
+                                { text: "d) La presentación visual.", area: "arte" },
+                                { text: "e) La organización del presupuesto.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué redes o contenidos te atraen más?",
+                            options: [
+                                { text: "a) Documentales o podcasts sobre sociedad.", area: "sociales" },
+                                { text: "b) Innovación, ciencia y gadgets.", area: "tecnologia" },
+                                { text: "c) Salud y bienestar.", area: "salud" },
+                                { text: "d) Arte, diseño o fotografía.", area: "arte" },
+                                { text: "e) Finanzas y emprendimiento.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué tipo de ambiente te resulta más cómodo?",
+                            options: [
+                                { text: "a) Donde se trabaje en equipo y haya diálogo.", area: "sociales" },
+                                { text: "b) Donde se use tecnología y precisión.", area: "tecnologia" },
+                                { text: "c) Donde se cuide a otros.", area: "salud" },
+                                { text: "d) Donde se fomente la creatividad.", area: "arte" },
+                                { text: "e) Donde haya metas y resultados claros.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué carrera te suena más atractiva?",
+                            options: [
+                                { text: "a) Psicología o Sociología.", area: "sociales" },
+                                { text: "b) Ingeniería en Sistemas.", area: "tecnologia" },
+                                { text: "c) Medicina o Enfermería.", area: "salud" },
+                                { text: "d) Diseño Gráfico o Cine.", area: "arte" },
+                                { text: "e) Administración o Marketing.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Cómo tomás decisiones importantes?",
+                            options: [
+                                { text: "a) Pensando en las personas involucradas.", area: "sociales" },
+                                { text: "b) Analizando datos y hechos.", area: "tecnologia" },
+                                { text: "c) Escuchando a mi intuición y empatía.", area: "salud" },
+                                { text: "d) Buscando lo que más me inspira.", area: "arte" },
+                                { text: "e) Evaluando el impacto económico.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué te genera más satisfacción?",
+                            options: [
+                                { text: "a) Escuchar y orientar a alguien.", area: "sociales" },
+                                { text: "b) Resolver un problema complejo.", area: "tecnologia" },
+                                { text: "c) Ayudar a alguien a sentirse mejor.", area: "salud" },
+                                { text: "d) Ver concretada una idea creativa.", area: "arte" },
+                                { text: "e) Lograr metas financieras o de liderazgo.", area: "negocios" }
+                            ]
+                        },
+                        {
+                            question: "¿Qué frase te representa más?",
+                            options: [
+                                { text: "a) “Comprender es transformar.”", area: "sociales" },
+                                { text: "b) “Todo se puede mejorar con ingenio.”", area: "tecnologia" },
+                                { text: "c) “Ayudar es mi vocación.”", area: "salud" },
+                                { text: "d) “Crear me hace sentir vivo.”", area: "arte" },
+                                { text: "e) “El éxito se construye con estrategia.”", area: "negocios" }
+                            ]
+                        }
+                    ];
+
+                    const resultsData = {
+                        sociales: {
+                            title: "Ciencias Sociales y Humanidades",
+                            description: "Te interesa comprender a las personas, comunicar ideas y generar impacto social.",
+                            careers: "Psicología, Sociología, Educación, Comunicación, Derecho."
+                        },
+                        tecnologia: {
+                            title: "Ingeniería y Tecnología",
+                            description: "Pensamiento lógico y orientado a la innovación. Disfrutas de la resolución de problemas técnicos y la creación de soluciones.",
+                            careers: "Ingeniería en Sistemas, Electrónica, Programación, Robótica, Bioingeniería."
+                        },
+                        salud: {
+                            title: "Ciencias de la Salud",
+                            description: "Tu vocación es cuidar y mejorar la vida de otros. Te atrae el bienestar físico y mental de las personas.",
+                            careers: "Medicina, Enfermería, Nutrición, Kinesiología, Odontología, Farmacia."
+                        },
+                        arte: {
+                            title: "Arte y Diseño",
+                            description: "Posees un espíritu creativo y expresivo. Te gusta comunicar ideas y emociones a través de formas visuales o artísticas.",
+                            careers: "Diseño Gráfico, Cine, Arquitectura, Publicidad, Artes Visuales, Diseño Industrial."
+                        },
+                        negocios: {
+                            title: "Negocios y Economía",
+                            description: "Tienes una mentalidad estratégica y de liderazgo. Te atrae la gestión, la toma de decisiones y la generación de resultados.",
+                            careers: "Administración, Marketing, Comercio Internacional, Finanzas, Contabilidad, Economía."
+                        }
+                    };
+
+                    let currentQuestionIndex = 0;
+                    const userAnswers = new Array(questions.length).fill(null); // Stores the selected area for each question
+
+                    const questionCard = document.getElementById('question-card');
+                    const questionText = document.getElementById('question-text');
+                    const optionsContainer = document.getElementById('options-container');
+                    const prevBtn = document.getElementById('prev-btn');
+                    const nextBtn = document.getElementById('next-btn');
+                    const progressBarFill = document.getElementById('progress-bar-fill');
+                    const resultCard = document.getElementById('result-card');
+                    const resultTitle = document.getElementById('result-title');
+                    const resultDescription = document.getElementById('result-description');
+                    const resultCareers = document.getElementById('result-careers');
+
+                    const startScreen = document.getElementById('test-start-screen');
+                    const mainContent = document.getElementById('test-main-content');
+                    const startQuizBtn = document.getElementById('start-quiz-btn');
+
+                    function renderQuestion() {
+                        questionCard.classList.remove('show'); // Hide current question for transition
+                        setTimeout(() => {
+                            const q = questions[currentQuestionIndex];
+                            questionText.textContent = `Pregunta ${currentQuestionIndex + 1}: ${q.question}`;
+                            optionsContainer.innerHTML = '';
+
+                            q.options.forEach((option, index) => {
+                                const inputId = `q${currentQuestionIndex}_opt${index}`;
+                                const input = document.createElement('input');
+                                input.type = 'radio';
+                                input.id = inputId;
+                                input.name = `question${currentQuestionIndex}`;
+                                input.value = option.area;
+                                input.addEventListener('change', () => {
+                                    userAnswers[currentQuestionIndex] = option.area;
+                                    updateNavigationButtons();
+                                });
+
+                                const label = document.createElement('label');
+                                label.htmlFor = inputId;
+                                label.textContent = option.text;
+
+                                optionsContainer.appendChild(input);
+                                optionsContainer.appendChild(label);
+
+                                // Restore previous selection if exists
+                                if (userAnswers[currentQuestionIndex] === option.area) {
+                                    input.checked = true;
+                                }
+                            });
+
+                            updateProgressBar();
+                            updateNavigationButtons();
+                            questionCard.classList.add('show'); // Show new question with transition
+                        }, 200); // Small delay for fade-out effect
+                    }
+
+                    function updateProgressBar() {
+                        const progress = (currentQuestionIndex / questions.length) * 100;
+                        progressBarFill.style.width = `${progress}%`;
+                    }
+
+                    function updateNavigationButtons() {
+                        prevBtn.disabled = currentQuestionIndex === 0;
+                        nextBtn.disabled = userAnswers[currentQuestionIndex] === null && currentQuestionIndex < questions.length;
+
+                        if (currentQuestionIndex === questions.length - 1) {
+                            nextBtn.textContent = 'Ver Resultados';
+                        } else {
+                            nextBtn.textContent = 'Siguiente';
+                        }
+                    }
+
+                    function calculateResults() {
+                        const scores = { sociales: 0, tecnologia: 0, salud: 0, arte: 0, negocios: 0 };
+
+                        userAnswers.forEach(answer => {
+                            if (answer) {
+                                scores[answer]++;
+                            }
+                        });
+
+                        let dominantArea = '';
+                        let maxScore = -1;
+
+                        for (const area in scores) {
+                            if (scores[area] > maxScore) {
+                                maxScore = scores[area];
+                                dominantArea = area;
+                            }
+                        }
+                        return dominantArea;
+                    }
+
+                    function showResults() {
+                        const dominantArea = calculateResults();
+                        const data = resultsData[dominantArea];
+
+                        resultTitle.textContent = data.title;
+                        resultDescription.textContent = data.description;
+                        resultCareers.textContent = data.careers;
+
+                        questionCard.style.display = 'none';
+                        mainContent.style.display = 'none';
+                        optionsContainer.style.display = 'none';
+                        prevBtn.style.display = 'none';
+                        nextBtn.style.display = 'none';
+                        progressBarFill.parentElement.style.display = 'none'; // Hide progress bar container
+
+                        resultCard.style.display = 'block';
+                        resultCard.classList.add('show');
+                    }
+
+                    prevBtn.addEventListener('click', () => {
+                        if (currentQuestionIndex > 0) {
+                            currentQuestionIndex--;
+                            renderQuestion();
+                        }
+                    });
+
+                    nextBtn.addEventListener('click', () => {
+                        if (userAnswers[currentQuestionIndex] !== null) {
+                            if (currentQuestionIndex < questions.length - 1) {
+                                currentQuestionIndex++;
+                                renderQuestion();
+                            } else {
+                                showResults();
+                            }
+                        }
+                    });
+
+                    // Event listener for the new "Comenzar Test" button
+                    startQuizBtn.addEventListener('click', () => {
+                        startScreen.style.display = 'none';
+                        mainContent.style.display = 'block';
+                        renderQuestion(); // Now we render the first question
+                    });
+                });
+            </script>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Guía Universitaria. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="common.js"></script>
+
+</body>
+</html>

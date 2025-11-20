@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Guía Universitaria - Encuentra tu Carrera</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <link rel="stylesheet" href="styles.css">
+
+    <header id="main-header"></header>
+
+    <main>
+        <!-- Sección principal de bienvenida o "Hero Section" -->
+        <section id="hero">
+            <h2>Encuentra tu camino universitario</h2>
+            <p>Explora carreras, universidades, costos y mucho más. ¡Tu futuro comienza aquí!</p>
+            <a href="#explorar-carreras" class="button">Explorar Carreras</a>
+            <a href="test-vocacional.html" class="button">Hacer Test Vocacional</a>
+        </section>
+
+        <!-- Sección para explorar universidades y carreras con filtros y mapa -->
+        <section id="explorar-carreras">
+            <h2>Explora Universidades en el Mapa</h2>
+            <p>Usa los filtros para encontrar la universidad perfecta para vos y visualizarlas en el mapa interactivo.</p>
+
+            <div class="filtros-mapa-container">
+                <div class="filtros-container">
+                    <div class="filtro-item">
+                        <label for="provincia">Provincia:</label>
+                        <select id="provincia">
+                            <option value="">Todas</option>
+                            <option value="buenos-aires">Buenos Aires</option>
+                            <option value="caba">CABA</option>
+                            <option value="catamarca">Catamarca</option>
+                            <option value="chaco">Chaco</option>
+                            <option value="chubut">Chubut</option>
+                            <option value="cordoba">Córdoba</option>
+                            <option value="corrientes">Corrientes</option>
+                            <option value="entre-rios">Entre Ríos</option>
+                            <option value="formosa">Formosa</option>
+                            <option value="jujuy">Jujuy</option>
+                            <option value="la-pampa">La Pampa</option>
+                            <option value="la-rioja">La Rioja</option>
+                            <option value="mendoza">Mendoza</option>
+                            <option value="misiones">Misiones</option>
+                            <option value="neuquen">Neuquén</option>
+                            <option value="rio-negro">Río Negro</option>
+                            <option value="salta">Salta</option>
+                            <option value="san-juan">San Juan</option>
+                            <option value="san-luis">San Luis</option>
+                            <option value="santa-cruz">Santa Cruz</option>
+                            <option value="santa-fe">Santa Fe</option>
+                            <option value="santiago-del-estero">Santiago del Estero</option>
+                            <option value="tierra-del-fuego">Tierra del Fuego</option>
+                            <option value="tucuman">Tucumán</option>
+                        </select>
+                    </div>
+                    <div class="filtro-item">
+                        <label for="ciudad">Ciudad:</label>
+                        <select id="ciudad" disabled>
+                            <option value="">Selecciona una provincia primero</option>
+                        </select>
+                    </div>
+                    <div class="filtro-item">
+                        <label for="tipo">Tipo de Gestión:</label>
+                        <select id="tipo">
+                            <option value="">Todas</option>
+                            <option value="publica" selected>Pública</option>
+                            <option value="privada" disabled>Privada</option>
+                        </select>
+                        <p class="filtro-nota">Nota: Las universidades privadas se agregarán próximamente.</p>
+                    </div>
+                    <div class="filtro-item">
+                        <label for="modalidad">Modalidad:</label>
+                        <select id="modalidad">
+                            <option value="">Todas</option>
+                            <option value="presencial">Presencial</option>
+                            <option value="virtual">Virtual</option>
+                            <option value="hibrida">Híbrida</option>
+                        </select>
+                        <p class="filtro-nota">Nota: Se están agregando más opciones virtuales e híbridas.</p>
+                    </div>
+                    <div class="filtro-item">
+                        <button id="reset-filters-btn" class="button-secondary">Limpiar Filtros</button>
+                    </div>
+                </div>
+    
+                <div id="mapa"></div>
+
+                <div class="scroll-indicator-container">
+                    <p>↓ Desliza hacia abajo para encontrar tu búsqueda ↓</p>
+                </div>
+
+                <div id="resultados-container">
+                    <!-- Las tarjetas de universidades se renderizarán aquí -->
+                    <p id="no-resultados-msg" style="display: none;">No se encontraron universidades con los filtros seleccionados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección para el Test Vocacional (integración con IA) -->
+        <!-- El test vocacional ha sido movido a su propio archivo: test-vocacional.html -->
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Guía Universitaria. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="common.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

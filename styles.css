@@ -1,0 +1,657 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap');
+
+/* --- Variables de Color y Fuentes --- */
+:root {
+    --color-fondo: #121212; /* Negro casi puro */
+    --color-fondo-gradiente: #1c1c1c; /* Un gris muy oscuro para el gradiente */
+    --color-superficie: #1E1E1E; /* Gris oscuro para tarjetas y elementos */
+    --color-borde: #2c2c2c;
+    --color-primario: #FFFFFF; /* Blanco para títulos y acentos */
+    --color-secundario: #B3B3B3; /* Gris claro para texto normal */
+    --color-acento: #0d6efd; /* Un azul moderno y accesible */
+    --color-acento-hover: #3b8bff;
+
+    --fuente-titulos: 'Poppins', sans-serif;
+    --fuente-cuerpo: 'Roboto', sans-serif;
+    --sombra-suave: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Animaciones --- */
+@keyframes kenburns {
+    0% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --- Estilos Globales y Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en los enlaces del nav */
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    /* Gradiente sutil para dar profundidad */
+    background: radial-gradient(ellipse at 50% -20%, var(--color-fondo-gradiente), var(--color-fondo));
+    background-attachment: fixed;
+    color: var(--color-secundario);
+    font-size: 16px; /* Base font size for better scaling */
+    line-height: 1.6;
+}
+
+/* --- Contenedores Principales --- */
+header, main, footer {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centra el contenido */
+}
+
+section {
+    padding: 60px 20px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.8rem; /* Slightly larger for more impact */
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.6rem; /* Ajustado para el acordeón */
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--color-acento);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-acento-hover);
+    text-decoration: none; /* Quitamos el subrayado por defecto para animaciones */
+}
+
+/* --- Header y Navegación --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    min-height: 100px; /* Asegura una altura mínima para un centrado consistente */
+    border-bottom: 1px solid var(--color-borde);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+header h1#main-title {
+    cursor: pointer;
+}
+
+
+/* Estilo para el enlace del título principal */
+header h1 a {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+header h1 a:hover {
+    text-decoration: none; /* Evita el subrayado en el hover */
+}
+
+nav {
+    position: relative;
+    top: 15px; /* Lo bajamos bastante para centrarlo visualmente */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Aumentamos el espacio entre categorías */
+}
+
+nav a {
+    color: var(--color-secundario);
+    font-weight: 500;
+    font-size: 1.1rem; /* Agrandamos un poco el texto */
+    letter-spacing: 0.5px; /* Añadimos un ligero espaciado entre letras */
+    position: relative; /* Necesario para el pseudo-elemento de la animación */
+    padding-bottom: 5px;
+    transition: color 0.3s ease, opacity 0.3s ease;
+    opacity: 0.7; /* Opacidad al 70% */
+}
+
+nav a:hover {
+    color: var(--color-primario);
+    opacity: 1; /* Opacidad completa al pasar el mouse */
+}
+
+/* Animación de subrayado en el nav */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-acento);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* --- Botones --- */
+.button, button:not(.accordion-header) { /* Excluimos el botón del acordeón */
+    display: inline-block;
+    background: linear-gradient(45deg, var(--color-acento), #0056b3);
+    color: var(--color-primario);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px; /* Bordes más redondeados */
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+.button:hover, button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Estilos de Secciones Específicas --- */
+
+/* Hero Section */
+#hero {
+    position: relative; /* Necesario para la superposición */
+    text-align: center;
+    padding: 120px 20px; /* Aumentamos el padding para más impacto visual */
+    background-image: url('banner_universidades.jpg'); /* Ruta final correcta */
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px; /* Bordes redondeados para integrar con el diseño */
+    margin-top: 40px; /* Espacio respecto al header */
+    overflow: hidden; /* Asegura que la superposición no se salga */
+}
+/* Contenedor para la imagen de fondo para aplicar el efecto Ken Burns */
+#hero::before, #hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+}
+
+/* Imagen de fondo con animación */
+#hero::before {
+    background-image: inherit; /* Hereda la imagen del padre */
+    background-size: cover;
+    background-position: center;
+    animation: kenburns 15s ease-out forwards; /* Aplicamos la animación */
+    z-index: 1;
+}
+
+/* Superposición oscura para mejorar la legibilidad del texto */
+#hero::after {
+    background-color: rgba(0, 0, 0, 0.5); /* Superposición oscura */
+    z-index: 2;
+}
+
+/* Hacemos que el contenido del hero (título y botones) esté por encima de la capa oscura */
+#hero > * {
+    position: relative;
+    z-index: 3; /* Por encima de la imagen y la superposición */
+    animation: fadeInUp 1s ease-out forwards;
+    opacity: 0;
+}
+
+#hero h2 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Sombra de texto mejorada */
+}
+
+/* Estilo para el párrafo/subtítulo del hero */
+#hero p {
+    font-size: 1.2rem; /* Hacemos el texto un poco más grande */
+    color: var(--color-primario); /* Color blanco para máximo contraste */
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9); /* Sombra para que resalte */
+    max-width: 750px; /* Aumentamos el ancho para evitar saltos de línea indeseados */
+    margin: 0 auto 20px auto; /* Centrado y con espacio inferior */
+    animation-delay: 0.1s; /* Aparece justo después del título principal */
+}
+
+#hero .button {
+    margin: 10px;
+    animation-delay: 0.2s; /* Retraso para que aparezca después del título */
+}
+
+/* Animación de aparición para el contenido del hero */
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- Sección Explorar Carreras (Filtros y Mapa) --- */
+.filtros-mapa-container {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Filtros más anchos, mapa más angosto */
+    gap: 40px; /* Un poco más de espacio */
+    align-items: start;
+    margin-top: 30px;
+}
+
+.filtros-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--color-superficie);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--color-borde);
+    /* Eliminamos el position: sticky */
+}
+
+.filtro-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.filtro-item label {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+#mapa {
+    height: 450px; /* Un poco más alto */
+    width: 100%;
+    border-radius: 8px;
+    /* Eliminamos el position: sticky */
+}
+
+#resultados-container {
+    grid-column: 1 / -1; /* Ocupa todas las columnas (de la 1 a la última) */
+    margin-top: 20px; /* Espacio entre la fila de mapa/filtros y los resultados */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Tarjetas un poco más anchas */
+    gap: 20px;
+    /* Eliminamos max-height y overflow para usar el scroll principal de la página */
+}
+
+/* Indicador para deslizar hacia abajo */
+.scroll-indicator-container {
+    grid-area: 2 / 2 / 3 / 3; /* Fila 2, Columna 2: Justo debajo del mapa */
+    text-align: center;
+    margin-top: -100px; /* Restaurado a la posición original superpuesta */
+    color: var(--color-secundario);
+    font-style: italic;
+    opacity: 0.8; /* Restaurado a su valor original */
+}
+
+.button-secondary {
+    background: #333;
+    border: 1px solid var(--color-borde);
+    box-shadow: none;
+}
+
+
+/* Tarjetas (Universidades, Recursos) */
+.universidad-card {
+    background-color: var(--color-superficie);
+    padding: 25px;
+    border-radius: 12px; /* Más redondeado */
+    border: 1px solid transparent; /* Borde transparente para mantener el layout */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.universidad-card:hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-suave);
+    border-color: rgba(0, 123, 255, 0.5); /* Borde de acento al pasar el mouse */
+}
+
+.universidad-card h3 {
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.card-buttons {
+    display: flex;
+    flex-direction: column; /* Apila los botones verticalmente */
+    gap: 10px; /* Espacio entre los botones */
+    margin-top: auto; /* Empuja los botones al final de la tarjeta */
+}
+
+/* --- Estilos para la página de lista de universidades --- */
+#lista-universidades .accordion {
+    margin-top: 40px;
+}
+
+#lista-universidades .universidad-card li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+#lista-universidades .universidad-card li:last-child {
+    border-bottom: none;
+}
+
+#lista-universidades .accordion-content a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#lista-universidades .accordion-content a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-primario);
+}
+
+/* --- Estilos del Acordeón de Carreras --- */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Reducimos el espacio para un look más compacto */
+}
+
+#lista-universidades .accordion-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.accordion-item {
+    background-color: var(--color-superficie);
+    border-radius: 12px;
+    border: 1px solid var(--color-borde);
+    overflow: hidden; /* Clave para la animación de colapso */
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 18px 25px; /* Ajustamos padding para el fondo */
+    background: linear-gradient(45deg, var(--color-acento), #0056b3); /* Mismo gradiente que los botones */
+    border: none;
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos); /* Usamos la fuente de títulos */
+    font-size: 1.4rem; /* Un poco más grande para el título de la facultad */
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: opacity 0.2s ease;
+}
+
+.accordion-header:hover {
+    opacity: 0.9;
+}
+
+.accordion-icon {
+    width: 1.5em;
+    height: 1.5em;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    flex-shrink: 0; /* Evita que el ícono se encoja */
+}
+
+.accordion-icon::before,
+.accordion-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60%;
+    height: 2px;
+    background-color: var(--color-primario); /* Icono blanco para mejor contraste */
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease;
+}
+
+.accordion-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.accordion-item.active .accordion-icon::after {
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1), padding 0.5s ease;
+    padding: 0 25px;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 1000px; /* Altura máxima suficientemente grande */
+    padding: 0 25px 25px 25px;
+}
+
+.facultad-card ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 15px; /* Ajustamos el padding */
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 1.1rem; /* Tamaño de fuente de la carrera */
+    color: var(--color-primario); /* Color de texto para la carrera */
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.facultad-card ul li:hover {
+    background-color: rgba(255, 255, 255, 0.03); /* Sutil resaltado al pasar el mouse */
+}
+
+.facultad-card ul li:last-child {
+    border-bottom: none;
+}
+
+.carrera-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.button-carrera {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--color-secundario);
+    padding: 7px 10px; /* Ajustamos padding para que no sea tan grande */
+    font-size: 0.85rem; /* Texto del botón más pequeño para que quepa */
+    font-weight: 600;
+    border-radius: 6px;
+    text-align: center; /* Centramos el texto si se parte en dos líneas */
+    line-height: 1.2; /* Mejoramos el espaciado entre líneas */
+    max-width: 140px; /* Ancho máximo para controlar el layout */
+    border: 1px solid var(--color-borde);
+    transition: all 0.2s ease-in-out;
+}
+
+.button-carrera:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    box-shadow: none;
+}
+
+/* Aseguramos que el texto de la carrera no se corte */
+.facultad-card ul li > span {
+    flex-grow: 1;
+}
+
+/* Formularios (Filtros, Test) */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+select, input[type="radio"] {
+    padding: 10px;
+    background-color: var(--color-superficie);
+    color: var(--color-secundario);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+select:disabled {
+    background-color: #2a2a2a;
+    cursor: not-allowed;
+    color: #6c6c6c;
+}
+
+.filtro-nota {
+    font-size: 0.8rem;
+    color: var(--color-secundario);
+    opacity: 0.8;
+    margin-top: 8px;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+fieldset {
+    border: 1px solid var(--color-borde);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+legend {
+    padding: 0 10px;
+    color: var(--color-primario);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* --- Diseño Responsivo --- */
+@media (max-width: 768px) {
+    .filtros-mapa-container {
+        grid-template-columns: 1fr; /* Apila los filtros y el mapa en pantallas pequeñas */
+    }
+    
+    .accordion-header {
+        font-size: 1.2rem; /* Ajuste para móviles */
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #mapa {
+        height: 400px; /* Podemos ajustar la altura para móviles */
+    }
+
+    .facultad-card ul li {
+        flex-direction: column; /* Apila el texto y los botones en móviles */
+        align-items: flex-start;
+    }
+}
+
+/* Asegura que las imágenes del mapa Leaflet se muestren correctamente */
+.leaflet-container img {
+    max-width: none !important;
+}
+
+/* --- Estilos del Logo en el Header --- */
+#logo-container {
+    display: flex;
+    flex-direction: column; /* Apila el logo y el texto verticalmente */
+    align-items: center;
+    gap: 5px; /* Espacio vertical entre logo y texto */
+    text-decoration: none; /* Nos aseguramos que el contenedor no tenga subrayado */
+}
+
+#logo-img {
+    height: 55px; /* Agrandamos un poco el logo */
+    width: auto;
+}
+
+#logo-text {
+    font-family: var(--fuente-titulos);
+    font-size: 1.1rem; /* Achicamos un poco el texto para mejor balance */
+    font-weight: 700;
+    color: var(--color-primario);
+    line-height: 1; /* Ajusta la altura de línea para un mejor centrado vertical */
+}
+
+/* Banner Universidad (Páginas internas) */
+.banner-universidad {
+    position: relative;
+    width: 100%;
+    height: 35vh; /* Altura del banner */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.banner-universidad::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); /* Superposición oscura para legibilidad */
+    z-index: 1;
+}
